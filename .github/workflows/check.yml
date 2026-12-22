@@ -1,0 +1,18 @@
+name: Check Okna
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test available time and dictation
+        run: node --test okna.test.cjs
+      - name: Generate Xcode project
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build app and widget for iOS Simulator
+        run: xcodebuild -project Okna.xcodeproj -scheme Okna -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
