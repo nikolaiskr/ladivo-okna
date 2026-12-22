@@ -1,0 +1,70 @@
+name: Okna
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    OKNA_BASE_ID: io.github.nikolaiskr.ladivo-okna
+    OKNA_GROUP: group.$(OKNA_BASE_ID)
+    SWIFT_VERSION: "5.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.2"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Okna:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OKNA_BASE_ID)
+    sources:
+      - OknaApp.swift
+      - WindowSnapshot.swift
+      - path: index.html
+        buildPhase: resources
+      - path: okna.js
+        buildPhase: resources
+    dependencies:
+      - target: OknaWidget
+        embed: true
+    info:
+      path: Generated/App.plist
+      properties:
+        CFBundleDisplayName: Окна
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCalendarsFullAccessUsageDescription: Окна читает занятые интервалы, чтобы подобрать занятие между событиями.
+        OknaAppGroup: $(OKNA_GROUP)
+    entitlements:
+      path: Generated/App.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(OKNA_GROUP)
+  OknaWidget:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OKNA_BASE_ID).widget
+        SKIP_INSTALL: YES
+    sources:
+      - OknaWidget.swift
+      - WindowSnapshot.swift
+    info:
+      path: Generated/Widget.plist
+      properties:
+        CFBundleDisplayName: Свободное окно
+        OknaAppGroup: $(OKNA_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(OKNA_GROUP)
+schemes:
+  Okna:
+    build:
+      targets:
+        Okna: all

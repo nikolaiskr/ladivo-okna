@@ -4,6 +4,7 @@
 *{box-sizing:border-box}body{margin:0;color:#131518;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(145deg,#eaf5fa,#cedfeb 78%,#b4cedf);min-height:100dvh;display:grid;place-items:center}#app{--bg:#fff;--fg:#131518;--muted:#646970;--rule:#e5e6e9;--soft:#f4f4f6;--accent:#2372a6;--sky:#e2f0fa;--dock:#fafafaf2;--active:#eaecef;background:var(--bg);color:var(--fg);width:min(100%,440px);height:min(840px,calc(100dvh - 40px));border-radius:34px;box-shadow:0 12px 50px #294b6629,0 1px 5px #294b6617;display:flex;flex-direction:column;overflow:hidden;color-scheme:light}#app.dark{--bg:#08090a;--fg:#f8f8fa;--muted:#a6a8ad;--rule:#303236;--soft:#1d1e20;--accent:#76bce9;--sky:#172c3c;--dock:#202123f2;--active:#090b0e;color-scheme:dark}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:var(--soft);border-radius:24px;padding:10px 15px}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #589dcc;outline-offset:3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}header{padding:30px 21px 12px;display:flex;align-items:center;justify-content:space-between}small,.meta{font-size:13px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-1.3px;line-height:1.15}h2{font-size:21px;letter-spacing:-.55px}h3{font-size:19px}section{margin-bottom:26px}.tools,.chips,.actions,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.line{justify-content:space-between}.round{width:44px;height:44px;padding:0;border:1px solid var(--rule);background:var(--soft);display:inline-grid;place-items:center}.scroll{flex:1;overflow:auto;padding:8px 21px 20px;scrollbar-width:thin}.chips{margin:12px 0}.chip{padding:9px 13px;font-size:14px}.chip[aria-pressed=true]{background:var(--accent);color:var(--bg)}.timeline{margin-top:16px;display:grid;gap:10px}.slot{display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:start}.tick{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:5px}.block{position:relative;padding:11px 12px 11px 16px;background:var(--sky);border:1px solid #86b4d2;border-radius:9px}.block:before,.item:before{content:"";position:absolute;left:5px;top:7px;bottom:7px;border-radius:3px;width:3px;background:#589ecb}.block strong{font-size:14px}.block small{display:block;margin-top:3px}.next{background:var(--soft);border-color:var(--rule)}.next:before{background:#bd96cd}.caption{font-size:13px;color:var(--accent);display:flex;gap:5px;align-items:center}.idea{padding:23px 20px 19px;background:var(--soft);border-radius:17px;margin-top:12px}.idea h3{margin:13px 0 7px;font-size:25px;line-height:1.16;letter-spacing:-.75px;overflow-wrap:anywhere}.idea p{font-size:15px;line-height:1.45;color:var(--muted)}.actions{margin-top:20px}.primary{background:var(--accent);color:var(--bg);font-weight:600}.secondary{background:var(--bg);border:1px solid var(--rule)}footer{display:flex;justify-content:center;padding:8px 0 max(14px,env(safe-area-inset-bottom));background:var(--bg)}nav{display:flex;gap:2px;border:1px solid var(--rule);padding:4px;background:var(--dock);border-radius:34px;box-shadow:0 2px 6px #0000000a}nav button{width:84px;display:grid;justify-items:center;gap:3px;background:transparent;padding:6px;font-size:10px;font-weight:600}nav button[aria-current=page]{color:var(--accent);background:var(--active)}.list{border-radius:14px;overflow:hidden;background:var(--soft)}.item{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 12px 13px 19px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}.item:last-child{border:0}.item:before{background:var(--marker)}.item small{display:block;margin-top:4px}.item button{flex:none}.form{display:grid;gap:17px;margin-top:20px}.form label{display:grid;gap:7px;font-weight:600;font-size:14px}input,select{border:1px solid var(--rule);border-radius:12px;background:var(--soft);padding:12px;width:100%}.compose{padding-top:28px;text-align:center}.compose p{max-width:290px;margin:9px auto 16px;color:var(--muted)}.wave{width:64px;height:64px;border:4px double var(--rule);background:var(--bg);display:inline-grid;place-items:center;border-radius:50%}.wave svg{width:28px;height:28px}.blank{padding:20px;background:var(--soft);border-radius:14px;color:var(--muted)}.note{line-height:1.5;color:var(--muted);font-size:14px;margin:8px 0 14px}.opts{display:grid;gap:18px}.opts fieldset{margin:0;padding:0;border:0}.opts legend{font-weight:600}.cta{width:100%}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:500px){#app{width:100%;height:100dvh;border-radius:0}header{padding-top:max(22px,env(safe-area-inset-top))}}@media(max-height:700px){header{padding-top:14px}.compose{padding-top:8px}}
 </style>
 <main id="app"><header><div><small id="eyebrow"></small><h1></h1></div><div class="tools"></div></header><div class="scroll" id="view"></div><footer><nav aria-label="Основная навигация"></nav></footer><div aria-live="polite" class="sr" id="status"></div></main>
+<script src="okna.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), view=$('#view');
@@ -21,44 +22,127 @@ const initial=[
 ['Зайти в книжный',40,1,'Заглянуть на полку новинок и полистать одну книгу.']
 ].map(([title,min,cat,desc],i)=>({id:'s'+i,title,min,cat,desc}));
 let saved={};try{saved=JSON.parse(localStorage.getItem('ladivo-okna-v1'))||{}}catch{}
-let state={ideas:initial,minutes:30,dark:false,demo:false,active:null,...saved};
-let tab='home',filter=-1,idx=0,editId=null,prev='home',notice='';
+let state={ideas:initial,minutes:30,dark:false,demo:false,active:null,buffer:5,histories:{},...saved};
+let tab='home',filter=-1,editId=null,prev='home',notice='';
 function persist(){try{localStorage.setItem('ladivo-okna-v1',JSON.stringify(state))}catch{notice='Браузер ограничил сохранение. Идеи доступны до закрытия страницы.'}}
 const minLabel=n=>n+' мин',fmt=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),date=t=>new Date(t).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 const round=(a,k,label)=>'<button class="round" data-a="'+a+'" aria-label="'+label+'" title="'+label+'">'+ic(k)+'</button>';
 const btn=(a,label,cls='')=>'<button data-a="'+a+'" class="'+cls+'">'+label+'</button>';
 function chips(values,selected,prefix,label){return '<div class="chips">'+values.map(v=>'<button class="chip" data-a="'+prefix+v+'" aria-pressed="'+(v===selected)+'">'+label(v)+'</button>').join('')+'</div>'}
-function demoSlots(now){let d=new Date(now);d.setSeconds(0,0);d.setMinutes(0);let h=d.getTime();return [[0,10,'Разбор почты'],[40,50,'Созвон с командой']].flatMap(([a,b,title])=>[0,60].map(offset=>({start:h+(a+offset)*60000,end:h+(b+offset)*60000,title}))).sort((a,b)=>a.start-b.start)}
-function windowInfo(){const now=Date.now();if(!state.demo)return {start:now,end:now+state.minutes*60000,min:state.minutes};const slots=demoSlots(now),start=slots.find(s=>s.start<=now&&now<s.end)?.end||now,next=slots.find(s=>s.start>start);return {start,end:next.start,min:Math.floor((next.start-start)/60000),next}}
-function choices(w){return state.ideas.filter(i=>i.min<=w.min&&(filter<0||i.cat===filter||i.cat===2))}
-function home(){let w=windowInfo(),pool=choices(w),sel=pool[idx%pool.length],active=state.active;
-if(active)return '<section class="idea"><span class="caption">'+ic('clock')+(active.start>Date.now()?' Окно начнётся в '+fmt(active.start):' Окно открыто')+'</span><h3>'+esc(active.title)+'</h3><p>'+fmt(active.start)+' — '+fmt(active.end)+' · '+minLabel(active.min)+'</p><div class="actions">'+btn('finish','Завершить','primary')+btn('cancel','Вернуться к выбору','secondary')+'</div></section>';
-return '<section><div class="line"><h2>Свободное время</h2><small>'+(state.demo?'Демокалендарь':'Вручную')+'</small></div>'+(state.demo?'':chips([5,15,30,60],state.minutes,'m',minLabel))+'<div class="timeline"><div class="slot"><span class="tick">'+fmt(w.start)+'</span><div class="block"><strong>Свободное окно</strong><small>'+fmt(w.start)+' – '+fmt(w.end)+' · '+minLabel(w.min)+'</small></div></div><div class="slot"><span class="tick">'+fmt(w.end)+'</span><div class="block next"><strong>'+(w.next?w.next.title:'Конец окна')+'</strong></div></div></div></section><section><h2>Чем заняться?</h2>'+chips([-1,0,1],filter,'f',v=>v<0?'Все':tags[v])+(sel?'<article class="idea"><span class="caption">'+ic('clock')+minLabel(sel.min)+' · '+tags[sel.cat]+'</span><h3>'+esc(sel.title)+'</h3>'+(sel.desc?'<p>'+esc(sel.desc)+'</p>':'')+'<div class="actions">'+btn('start'+sel.id,'Выбрать','primary')+(pool.length>1?btn('next','Другая идея','secondary'):'')+'</div></article>':'<div class="blank">Пока нет идей для такого окна.<div class="actions">'+btn('add','Добавить идею','secondary')+'</div></div>')+'</section>'}
+const bridge=window.webkit?.messageHandlers?.okna;
+let calendarData=null, pendingCalendar=false, lastWidget='';
+function receiveCalendar(payload){
+  if(!pendingCalendar && !state.useCalendar)return;
+  pendingCalendar=false;
+  state.useCalendar=Boolean(payload.busy);
+  calendarData=payload.busy?payload:null;
+  if(payload.error)notice=payload.error; syncWidget();
+  persist();
+  if(tab==='home'||tab==='settings')render();
+}
+function requestCalendar(prompt){
+  pendingCalendar=true;
+  bridge.postMessage({action:'calendar',prompt});
+}
+function startManual(minutes){
+  state.minutes=minutes;
+  state.manual={...Okna.manualWindow(Date.now(),minutes),id:crypto.randomUUID()};
+  persist();
+}
+function windowInfo(){
+  const now=Date.now();
+  if(!state.manual)startManual(state.minutes);
+  const native=bridge&&state.useCalendar;
+  const slot=native ? (calendarData?Okna.calendarWindow(calendarData.busy,now,calendarData.until):{start:now,end:now})
+    : state.demo?Okna.demoWindow(now):state.manual;
+  const source=native?'calendar':state.demo?'demo':'manual';
+  const key=source+'-'+(source==='manual'?slot.id:slot.end);
+  return {...Okna.availability(slot,now,state.buffer),key,source};
+}
+function allowed(w){
+  return Okna.candidates(state.ideas,w,filter,Okna.rejectionList(state.histories[w.source],w.key));
+}
+function rejectCard(card){
+  const w=windowInfo();
+  if(card && card.dataset.window===w.key){
+    state.histories[w.source]=Okna.reject(state.histories[w.source],w.key,card.dataset.idea);
+    persist();
+  }
+  render();
+}
+function syncWidget(){
+  if(!bridge)return;
+  const slot=calendarData&&state.useCalendar?Okna.calendarWindow(calendarData.busy,Date.now(),calendarData.until):null;
+  const packet=slot?{action:'widget',start:Math.max(slot.start,0),end:slot.end,buffer:state.buffer}:{action:'clear'};
+  const key=slot?'calendar-'+slot.end+'-'+state.buffer+'-'+(slot.start>Date.now()?slot.start:'now'):'clear';
+  if(key!==lastWidget){lastWidget=key;bridge.postMessage(packet)}
+}
+function home(){
+  const w=windowInfo(),sel=allowed(w)[0],active=state.active;
+  syncWidget();
+  if(active)return '<section class="idea"><span class="caption">'+ic('clock')+
+    (active.start>Date.now()?' Начало в '+fmt(active.start):' Занятие выбрано')+'</span><h3>'+esc(active.title)+'</h3><p>'+
+    fmt(active.start)+' — '+fmt(active.end)+' · '+minLabel(active.min)+'</p><div class="actions">'+btn('finish','Завершить','primary')+btn('cancel','Вернуться к выбору','secondary')+'</div></section>';
+  const manualControls=chips([...new Set([5,15,30,60,state.minutes])].sort((a,b)=>a-b),state.minutes,'m',minLabel)+
+    '<details><summary>Задать своё окно</summary><form id="manual-form" class="form"><label>Длительность, мин<input id="manual-minutes" type="number" min="1" max="1440" required value="'+state.minutes+'"></label><button class="primary">Начать новое окно</button></form></details>';
+  const block='<div class="timeline"><div class="slot"><span class="tick">'+fmt(Math.min(w.start,w.end))+'</span><div class="block"><strong>'+
+    (w.end<=Date.now()?'Окно завершилось':'Для занятия · '+minLabel(w.available))+'</strong><small>До '+fmt(w.end)+' · осталось '+minLabel(w.remaining)+' · буфер '+minLabel(w.buffer)+'</small></div></div>'+
+    '<div class="slot"><span class="tick">'+fmt(w.end)+'</span><div class="block next"><strong>'+(w.next||'Конец окна')+'</strong></div></div></div>';
+  const card=sel?'<article class="idea" data-window="'+esc(w.key)+'" data-idea="'+esc(sel.id)+'"><span class="caption">'+ic('clock')+
+    minLabel(sel.min)+' · '+tags[sel.cat]+'</span><h3>'+esc(sel.title)+'</h3>'+(sel.desc?'<p>'+esc(sel.desc)+'</p>':'')+
+    '<div class="actions">'+btn('start'+sel.id,'Выбрать','primary')+btn('next','Пропустить','secondary')+'</div></article>':
+    '<div class="blank">'+(w.available===0?'В этом окне не осталось времени для занятия.':'Больше нет подходящих идей для этого окна.')+
+    '<div class="actions">'+btn('add','Добавить идею','secondary')+(w.source==='manual'?btn('renew','Новое окно','secondary'):'')+'</div></div>';
+  return '<section><div class="line"><h2>Свободное время</h2><small>'+(w.source==='calendar'?'Календарь iPhone':state.demo?'Демокалендарь':'Вручную')+'</small></div>'+
+    (w.source==='manual'?manualControls:'')+block+'</section><section><h2>Чем заняться?</h2>'+chips([-1,0,1],filter,'f',v=>v<0?'Все':tags[v])+card+'</section>';
+}
 function collection(){return chips([-1,0,1,2],filter,'f',v=>v<0?'Все':tags[v])+'<div class="list">'+(state.ideas.filter(i=>filter<0||filter===i.cat).map(i=>'<div class="item" style="--marker:'+colors[i.cat]+'"><div>'+esc(i.title)+'<small>'+minLabel(i.min)+' · '+tags[i.cat]+'</small></div>'+round('edit'+i.id,'pen','Изменить идею')+'</div>').join('')||'<p class="blank">Здесь пока нет идей.</p>')+'</div>'}
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function voiceButton(){return Recognition?'<button class="wave" data-a="voice" aria-label="Продиктовать идею" title="Продиктовать идею">'+ic('wave')+'</button>':'<div class="wave">'+ic('pen')+'</div>'}
-function dictate(){if(!Recognition)return;const field=$('#name'),r=new Recognition();r.lang='ru-RU';const feedback=document.createElement('p');feedback.className='note';feedback.setAttribute('role','status');field.parentElement.after(feedback);r.onresult=e=>{field.value=e.results[0][0].transcript.slice(0,100);field.setCustomValidity('');feedback.textContent='Проверьте текст перед сохранением.'};r.onerror=()=>feedback.textContent='Диктовка недоступна. Введите идею текстом.';try{r.start();feedback.textContent='Слушаю…'}catch{feedback.textContent='Введите идею текстом.'}}
+function review(raw){
+  const phrase=raw.trim();
+  if(!phrase)return;
+  const parsed=Okna.parsePhrase(phrase);
+  $('#name').value=parsed.title.slice(0,100);
+  $('#name').setCustomValidity('');
+  if(parsed.minutes!==null)$('#length').value=parsed.minutes;
+  if(parsed.cat!==null)$('#place').value=parsed.cat;
+  $('#review').textContent='«'+phrase+'». '+(parsed.minutes===null?'Уточните длительность. ':'')+
+    (parsed.cat===null?'Уточните место. ':'')+'Проверьте поля и подтвердите сохранение.';
+  $('#save-idea').textContent='Подтвердить и сохранить';
+}
+function dictate(){
+  if(!Recognition)return;
+  const r=new Recognition(),field=$('#name'),feedback=$('#review');
+  r.lang='ru-RU';
+  r.onresult=e=>{if(field.isConnected)review(e.results[0][0].transcript)};
+  r.onerror=()=>feedback.textContent='Диктовка недоступна. Можно ввести фразу вручную.';
+  try{r.start();feedback.textContent='Слушаю…'}catch{feedback.textContent='Введите фразу вручную.'}
+}
 let touch=null;
 view.addEventListener('touchstart',e=>{touch=e.target.closest('article.idea')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-view.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0];if(Math.abs(t.clientX-touch[0])>55&&Math.abs(t.clientY-touch[1])<35){idx++;render()}touch=null},{passive:true});
-function form(){let i=state.ideas.find(j=>j.id===editId)||{title:'',min:15,cat:2};return '<div class="compose">'+voiceButton()+'<h2 style="margin-top:14px">Что хочется сделать?</h2><p>Запишите идею на случай, когда появится свободное время.</p></div><form class="form"><label>Идея<input id="name" required maxlength="100" placeholder="Например, зайти в книжный" value="'+esc(i.title)+'"></label><label>Сколько минут нужно<input type="number" id="length" required min="1" max="1440" value="'+i.min+'"></label><label>Где<select id="place">'+tags.map((t,k)=>'<option value="'+k+'" '+(k===i.cat?'selected':'')+'>'+t+'</option>').join('')+'</select></label><button class="primary">Сохранить идею</button></form>'+(editId?'<div class="actions">'+btn('remove','Удалить идею')+'</div>':'')}
-function settings(){return '<div class="opts"><fieldset><legend>Источник свободного времени</legend>'+chips([0,1],+state.demo,'d',v=>v?'Демокалендарь':'Вручную')+'<p class="note">'+(state.demo?'В примере каждый час с :00 до :10 занята почта, с :40 до :50 — созвон. Окно рассчитывается между ними.':'Вы задаёте длительность окна на главном экране.')+'</p></fieldset><fieldset><legend>Оформление</legend>'+chips([0,1],+state.dark,'t',v=>v?'Тёмное':'Светлое')+'</fieldset>'+btn('back','Готово','primary')+'</div>'}
+view.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0];if(Math.abs(t.clientX-touch[0])>55&&Math.abs(t.clientY-touch[1])<35){rejectCard(e.target.closest("article.idea"))}touch=null},{passive:true});
+function form(){let i=state.ideas.find(j=>j.id===editId)||{title:'',min:15,cat:2};return '<div class="compose">'+voiceButton()+'<h2 style="margin-top:14px">Что хочется сделать?</h2><p>Запишите идею на случай, когда появится свободное время.</p></div><details><summary>Ввести фразу текстом</summary><label>Фраза<input id="phrase" maxlength="250" placeholder="Читать дома двадцать минут"></label><button type="button" data-a="parse">Разобрать фразу</button></details><p id="review" class="note" role="status"></p><form class="form"><label>Идея<input id="name" required maxlength="100" placeholder="Например, зайти в книжный" value="'+esc(i.title)+'"></label><label>Сколько минут нужно<input type="number" id="length" required min="1" max="1440" value="'+i.min+'"></label><label>Где<select id="place">'+tags.map((t,k)=>'<option value="'+k+'" '+(k===i.cat?'selected':'')+'>'+t+'</option>').join('')+'</select></label><button id="save-idea" class="primary">Сохранить идею</button></form>'+(editId?'<div class="actions">'+btn('remove','Удалить идею')+'</div>':'')}
+function settings(){return '<div class="opts"><fieldset><legend>Источник свободного времени</legend>'+chips(bridge?[0,1,2]:[0,1],bridge&&state.useCalendar?2:+state.demo,'d',v=>['Вручную','Демокалендарь','Календарь iPhone'][v])+'<p class="note">'+(bridge&&state.useCalendar?'Окно рассчитано по занятым интервалам до конца дня.':state.demo?'В примере каждый час с :00 до :10 занята почта, с :40 до :50 — созвон. Окно рассчитывается между ними.':'Вы задаёте длительность окна на главном экране.')+'</p></fieldset><fieldset><legend>Буфер в конце окна</legend>'+chips([0,2,5,10],state.buffer,'b',minLabel)+'<p class="note">Оставьте время на сборы и переход к следующему делу.</p></fieldset><fieldset><legend>Оформление</legend>'+chips([0,1],+state.dark,'t',v=>v?'Тёмное':'Светлое')+'</fieldset>'+btn('back','Готово','primary')+'</div>'}
 function render(){const nav=[['home','window','Окно'],['add','wave','Идея'],['collection','list','Коллекция']];$('#app').classList.toggle('dark',state.dark);$('#eyebrow').textContent=tab==='home'?date(Date.now()):'Ladivo · Окна';$('h1').textContent=({home:'Окна',add:editId?'Изменить идею':'Новая идея',collection:'Коллекция',settings:'Настройки'})[tab];$('.tools').innerHTML=tab==='settings'?round('back','close','Закрыть настройки'):(tab==='add'?'':round('add','plus','Добавить идею'))+(tab==='add'?'':round('settings','settings','Настройки'));view.innerHTML=({home,collection,add:form,settings})[tab]();if(notice){const p=document.createElement('p');p.className='note';p.textContent=notice;view.prepend(p);$('#status').textContent=notice;notice=''}$('nav').innerHTML=nav.map(([a,k,l])=>'<button data-a="'+a+'" '+(tab===a?'aria-current="page"':'')+'>'+ic(k)+l+'</button>').join('')}
-function go(a){tab=a;filter=-1;idx=0;editId=null;view.scrollTop=0;render()}
+function go(a){tab=a;filter=-1;editId=null;view.scrollTop=0;render()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
-if(a==='voice'){dictate();return}if(['home','add','collection'].includes(a)){go(a);return}
+if(a==='parse'){review($('#phrase').value);return}if(a==='voice'){dictate();return}if(['home','add','collection'].includes(a)){go(a);return}
 if(a==='settings'){prev=tab;go(a);return}if(a==='back'){go(prev);return}
 if(/^edit/.test(a)){tab='add';editId=a.slice(4);view.scrollTop=0}
-else if(/^start/.test(a)){const i=state.ideas.find(i=>i.id===a.slice(5)),w=windowInfo();if(i&&i.min<=w.min){state.active={...i,start:w.start,end:w.start+i.min*60000};persist()}else notice='Окно изменилось. Выберите другую идею.'}
+else if(/^start/.test(a)){const i=state.ideas.find(i=>i.id===a.slice(5)),w=windowInfo();if(i&&el.closest("article")?.dataset.window===w.key&&allowed(w).some(j=>j.id===i.id)){state.active={...i,start:w.start,end:w.start+i.min*60000};persist()}else notice='Окно изменилось. Выберите другую идею.'}
 else if(a==='cancel'||a==='finish'){state.active=null;notice=a==='finish'?'Окно завершено. Идея осталась в коллекции.':'';persist()}
 else if(a==='remove'){if(!confirm('Удалить эту идею из коллекции?'))return;state.ideas=state.ideas.filter(i=>i.id!==editId);persist();go('collection');return}
-else if(a==='next'){idx++}
-else if(/^m\d/.test(a)){state.minutes=Number(a.slice(1));idx=0;persist()}
-else if(/^f-?\d/.test(a)){filter=Number(a.slice(1));idx=0}
-else if(/^d\d/.test(a)){state.demo=a==='d1';persist()}
+else if(a==='next'){rejectCard(el.closest('article.idea'));return}
+else if(a==='renew'){startManual(state.minutes)}
+else if(/^b[0-9]/.test(a)){state.buffer=Number(a.slice(1));persist();if(bridge)syncWidget()}
+else if(/^m\d/.test(a)){if(Number(a.slice(1))!==state.minutes)startManual(Number(a.slice(1)))}
+else if(/^f-?\d/.test(a)){filter=Number(a.slice(1))}
+else if(/^d\d/.test(a)){if(a==='d2'&&bridge){requestCalendar(true);return}pendingCalendar=false;state.useCalendar=false;calendarData=null;state.demo=a==='d1';persist();if(bridge){lastWidget='';bridge.postMessage({action:'disconnect'})}}
 else if(/^t\d/.test(a)){state.dark=a==='t1';persist()}
 render()});
-document.addEventListener('submit',e=>{e.preventDefault();const title=$('#name').value.trim();if(!title){$('#name').setCustomValidity('Введите название идеи');$('#name').reportValidity();return}let i=state.ideas.find(i=>i.id===editId);if(!i){i={id:'u'+crypto.randomUUID(),desc:''};state.ideas.unshift(i)}else if(i.title!==title){i.desc=''}Object.assign(i,{title,min:Number($('#length').value),cat:Number($('#place').value)});notice='Идея сохранена';persist();go('collection')});document.addEventListener('input',e=>{if(e.target.id==='name')e.target.setCustomValidity('')});
-function tick(){if(state.active&&Date.now()>=state.active.end){state.active=null;persist();notice='Время окна закончилось.'}if(tab==='home')render()}tick();setInterval(tick,60000);
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='manual-form'){startManual(Number($('#manual-minutes').value));render();return}const title=$('#name').value.trim();if(!title){$('#name').setCustomValidity('Введите название идеи');$('#name').reportValidity();return}let i=state.ideas.find(i=>i.id===editId);if(!i){i={id:'u'+crypto.randomUUID(),desc:''};state.ideas.unshift(i)}else if(i.title!==title){i.desc=''}Object.assign(i,{title,min:Number($('#length').value),cat:Number($('#place').value)});notice='Идея сохранена';persist();go('collection')});document.addEventListener('input',e=>{if(e.target.id==='name')e.target.setCustomValidity('')});
+function tick(){if(state.active&&Date.now()>=state.active.end){state.active=null;persist();notice='Время окна закончилось.'}if(tab==='home'&&!view.querySelector('details[open]'))render()}tick();setInterval(tick,15000);if(bridge&&state.useCalendar)requestCalendar(false);
 </script></html>
+
 
